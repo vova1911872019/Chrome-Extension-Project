@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript" src="scripts/shared.js"></script>
+		<script type="text/javascript" src="scripts/popup_speech_recognition.js"></script>
+		<script type="text/javascript" src="scripts/popup_actions.js"></script>
+		<script type="text/javascript" src="scripts/popup_action_defs.js"></script>
+		<script type="text/javascript" src="scripts/popup.js"></script>
+		<link rel="stylesheet" type="text/css" href="styles/fonts/roboto.css" />
+		<link rel="stylesheet" type="text/css" href="styles/popup.css" />
+	</head>
+	<body>
+		<div id="loadIndicator"></div>
+		<div id="main">
+			<img src="images/actions/loading.svg" alt="" id="icon" />
+			<p id="text">Loading...</p>
+			<p id="subtext"></p>
+		</div>
+		<button id="cancelBtn">Cancel</button>
+		<audio src="sounds/cancel.ogg" id="cancelSound" volume="0.7"></audio>
+		<audio src="sounds/end_speech.ogg" id="endSound" volume="0.7"></audio>
+		<audio src="sounds/error.ogg" id="errorSound" volume="0.7"></audio>
+		<audio src="sounds/start_speech.ogg" id="startSound" volume="0.7"></audio>
+	</body>
+</html>

@@ -1,0 +1,59 @@
+{
+"update_url": "https://clients2.google.com/service/update2/crx",
+
+	"manifest_version": 2,
+	
+	"minimum_chrome_version": "55",
+	
+	"name": "Voice Actions for Chrome",
+	"description": "Control your browser just by talking to it.",
+	"version": "5.1.1",
+	
+	"icons": {
+		"48": "images/logo/icon_48.png",
+		"128": "images/logo/icon_128.png"
+	},
+	"permissions": [
+		"management",
+		"storage",
+		"tabs",
+		"topSites"
+	],
+	
+	"background": {
+		"scripts": [
+			"scripts/shared.js",
+			"scripts/background.js"
+		],
+		"persistent": false
+	},
+	
+	"browser_action": {
+		"default_icon": {
+			"16": "images/logo/icon_16.png",
+			"19": "images/logo/icon_19.png",
+			"32": "images/logo/icon_32.png",
+			"38": "images/logo/icon_38.png"
+		},
+		"default_title": "Voice Actions",
+		"default_popup": "popup.html"
+	},
+	
+	"options_page": "options_page.html",
+	"options_ui": {
+		"page": "options_embedded.html",
+		"open_in_tab": false,
+		"chrome_style": true
+	},
+	
+	"commands": {
+		"_execute_browser_action": {
+			"suggested_key": {
+				"windows": "Alt+V",
+				"mac": "Alt+V",
+				"chromeos": "Alt+V",
+				"linux": "Alt+V"
+			}
+		}
+	}
+}
