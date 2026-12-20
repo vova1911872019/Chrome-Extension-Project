@@ -3,6 +3,7 @@
 #define CHROME_BROWSER_UI_WEBUI_ORION_ORION_UI_H_
 #include "content/public/browser/webui_config.h"
 #include "content/public/browser/web_ui_controller.h"
+#include "content/public/common/url_constants.h"
 namespace orion {
 class OrionUI : public content::WebUIController {
  public:
