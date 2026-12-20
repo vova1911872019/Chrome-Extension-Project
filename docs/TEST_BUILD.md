@@ -4,21 +4,19 @@ This guide describes the first real Chromium-based test build, not a UI mockup.
 
 ## Important before starting
 
-The first build downloads the pinned Chromium source and compiles it locally. It can require tens of GB for source and substantially more for build output. The build script refuses to start if the source drive has less than 100 GB free. The checkout script asks for an explicit CHECKOUT confirmation before downloading.
+The first build downloads the pinned Chromium source and compiles it locally. It can require tens of GB for source and substantially more for build output. The checkout step requires at least 50 GB free; compilation requires at least 100 GB free. The bootstrap script asks for an explicit CHECKOUT confirmation before downloading.
 
 For this first milestone, the browser window frame, tab strip and omnibox are still Chromium's stock UI. Orion's custom page is served as the new-tab page. Chrome Web Store installation and CRX import are not part of this test build yet.
 
 ## Build and archive
 
-From the repository folder in Windows PowerShell 5.1:
+Open Windows PowerShell 5.1 in the repository folder and run this single script:
 
-    .\scripts\bootstrap-chromium.ps1
+    .\scripts\make-orion-test.ps1
 
-Type CHECKOUT only if the free-space check and prerequisites are acceptable. After the checkout completes:
+If Chromium source is not present, the script asks you to type CHECKOUT before downloading it. If source is already present, it reuses it and proceeds to build. It uses two parallel build jobs by default to limit memory pressure.
 
-    .\scripts\build-chromium.ps1
-
-On success, the build script creates:
+On success, the script creates:
 
 - dist\Orion-Test-Win64-159.0.8154.108.zip
 - dist\Orion-Test-Win64-159.0.8154.108.zip.sha256
