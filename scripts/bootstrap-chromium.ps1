@@ -39,6 +39,11 @@ $env:PATH = "$DepotTools;$env:PATH"
 $env:DEPOT_TOOLS_WIN_TOOLCHAIN = "0"
 
 if (-not $SkipFetch) {
+    $driveLetter = [IO.Path]::GetPathRoot($Workspace).Substring(0,1)
+    $workspaceDrive = Get-PSDrive -Name $driveLetter
+    if ($workspaceDrive.Free -lt 50GB) {
+        throw "At least 50 GB of free space is required on drive $driveLetter before downloading Chromium sources. Available: $([math]::Round($workspaceDrive.Free / 1GB, 1)) GB."
+    }
     if (Test-Path $ChromiumSrc) {
         throw "Chromium source already exists at '$ChromiumSrc'. Use gclient sync there; this script will not overwrite it."
     }
