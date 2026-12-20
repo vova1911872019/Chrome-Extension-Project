@@ -13,7 +13,7 @@ $workspaceDrive = Get-PSDrive -Name $driveLetter
 if ($workspaceDrive.Free -lt 100GB) {
     throw "At least 100 GB of free space is required on drive $driveLetter for the complete source and build workflow. Available: $([math]::Round($workspaceDrive.Free / 1GB, 1)) GB. No download was started."
 }
-$programFilesX86 = [Environment]::GetFolderPath("ProgramFilesX86")
+$programFilesX86 = [Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFilesX86)
 $vswhere = Join-Path $programFilesX86 "Microsoft Visual Studio\Installer\vswhere.exe"
 if (-not (Test-Path -LiteralPath $vswhere)) {
     $vswhereCommand = Get-Command vswhere.exe -ErrorAction SilentlyContinue
