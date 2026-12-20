@@ -11,6 +11,7 @@ Updated: 2026-12-20
 - Native WebUI controller and GRIT resource definitions have been added.
 - A version-checked integration script registers `chrome://orion`, adds its resource pack to Chromium's developer UI resources, and changes the existing new-tab data source to serve the Orion page.
 - A Windows packaging script now creates a ZIP from a successfully built Chromium runtime, includes a separate-profile launcher and writes a SHA-256 checksum.
+- A one-command build orchestrator runs bootstrap, pinned checkout, Chromium compilation and ZIP packaging in sequence, with disk-space checks before source download and compilation.
 - The build script automatically packages the runtime after a successful build; generated archives are excluded from Git.
 
 ## Not yet verified or implemented
@@ -26,7 +27,7 @@ Updated: 2026-12-20
 
 ## First test milestone
 
-After a successful local Windows build, `scripts/package-orion.ps1` creates a portable test ZIP in `dist/`. The included launcher uses a dedicated profile at `%LOCALAPPDATA%\\OrionBrowser-TestProfile`, keeping an existing browser profile separate. Follow `docs/TEST_BUILD.md` for the first smoke test.
+After a successful local Windows build, `scripts/package-orion.ps1` creates a portable test ZIP in `dist/`. The included launcher uses a dedicated profile at `%LOCALAPPDATA%\\OrionBrowser-TestProfile`, keeping an existing browser profile separate. Run `scripts/make-orion-test.ps1` to perform the build and packaging sequence; follow `docs/TEST_BUILD.md` for the first smoke test.
 
 ## Next engineering gate
 
