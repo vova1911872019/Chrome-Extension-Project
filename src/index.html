@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+<title>Orion Browser</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+<header class="chrome">
+  <div class="brand"><span class="brand-mark">✦</span><span>ORION</span></div>
+  <div class="tabs" id="tabs"></div>
+  <button class="icon-btn new-tab" id="newTab" title="Новая вкладка">＋</button>
+  <div class="window-dots"><i></i><i></i><i></i></div>
+</header>
+<div class="nav-row">
+  <button class="nav-btn" id="back" title="Назад">‹</button>
+  <button class="nav-btn" id="forward" title="Вперёд">›</button>
+  <button class="nav-btn" id="reload" title="Обновить">↻</button>
+  <div class="address-wrap"><span>⌕</span><input id="address" spellcheck="false" placeholder="Введите адрес или поисковый запрос"><button id="bookmark" title="Добавить закладку">☆</button></div>
+  <button class="nav-btn" id="extensionsShortcut" title="Расширения">🧩</button>
+  <button class="nav-btn" id="menu" title="Настройки">☰</button>
+</div>
+<div class="app-layout">
+  <aside class="rail">
+    <button class="rail-btn selected" data-view="browser" title="Браузер">⌂</button>
+    <button class="rail-btn" data-view="bookmarks" title="Закладки">☆</button>
+    <button class="rail-btn" data-view="history" title="История">◷</button>
+    <button class="rail-btn" data-view="downloads" title="Загрузки">⇩</button>
+    <div class="rail-spacer"></div>
+    <button class="rail-btn" data-view="extensions" title="Расширения">🧩</button>
+    <button class="rail-btn" data-view="settings" title="Настройки">⚙</button>
+  </aside>
+  <main class="workspace">
+    <section id="browserView" class="browser-view">
+      <div id="webviews"></div>
+      <div id="startPage" class="start-page">
+        <div class="start-glow"></div>
+        <div class="start-content">
+          <div class="start-logo">✦</div><div class="overline">ВАШ БРАУЗЕР. ВАШИ ПРАВИЛА.</div>
+          <h1>Добро пожаловать в <span>Orion</span></h1>
+          <p>Быстрый доступ к вашим любимым сайтам.</p>
+          <div class="search-box"><input id="startSearch" placeholder="Поиск в Google или адрес сайта"><button id="searchGo">Искать</button></div>
+          <div class="shortcuts">
+            <button data-url="https://www.google.com"><b>G</b><span>Google</span></button>
+            <button data-url="https://www.youtube.com"><b>▶</b><span>YouTube</span></button>
+            <button data-url="https://chromewebstore.google.com"><b>▧</b><span>Магазин расширений</span></button>
+          </div>
+        </div>
+        <div class="start-footer">ORION BROWSER <span>Chromium engine</span></div>
+      </div>
+    </section>
+    <section id="utilityView" class="utility-view hidden">
+      <div class="utility-header"><div class="overline">ORION CONTROL CENTER</div><h1 id="utilityTitle">Настройки</h1><p id="utilitySubtitle"></p></div>
+      <div id="utilityContent"></div>
+    </section>
+    <div id="toast" class="toast"></div>
+  </main>
+</div>
+<script src="renderer.js"></script>
+</body></html>
