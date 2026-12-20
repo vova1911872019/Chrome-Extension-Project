@@ -1,0 +1,10 @@
+{
+  "chromium_version": "159.0.8154.108",
+  "chromium_tag": "refs/tags/159.0.8154.108",
+  "chromium_commit": "f26d35916422bec2c3e3f8447eb6ecd068c43095",
+  "source": "https://chromium.googlesource.com/chromium/src.git",
+  "platform": "windows",
+  "architecture": "x64",
+  "channel": "stable",
+  "pin_policy": "Exact upstream commit; update only through a reviewed pin change."
+}
