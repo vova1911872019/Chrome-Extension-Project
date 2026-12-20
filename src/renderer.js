@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const tabsHost = $('tabs');
 const webviewsHost = $('webviews');
-const state = { tabs: [], active: null, theme: localStorage.getItem('orion-theme') || 'dark', sound: localStorage.getItem('orion-sound') !== 'off', bookmarks: JSON.parse(localStorage.getItem('orion-bookmarks') || '[]'), history: JSON.parse(localStorage.getItem('orion-history') || '[]') };
+const state = { tabs: [], active: null, theme: localStorage.getItem('orion-theme') || 'dark', engine: localStorage.getItem('orion-engine') || 'google', sound: localStorage.getItem('orion-sound') !== 'off', bookmarks: JSON.parse(localStorage.getItem('orion-bookmarks') || '[]'), history: JSON.parse(localStorage.getItem('orion-history') || '[]') };
 let audioContext;
 
 function tone(freq=660, duration=.07) {
@@ -19,7 +19,22 @@ function normalize(value) {
   const s=String(value||'').trim(); if(!s) return 'https://www.google.com';
   if(/^https?:\/\//i.test(s)) return s;
   if(/^[\w.-]+\.[a-z]{2,}([/:?#].*)?$/i.test(s)) return 'https://'+s;
-  return 'https://www.google.com/search?q='+encodeURIComponent(s);
+  return searchUrl(s, state.engine === 'yandex' ? 'yandex' : 'google');
+}
+function searchUrl(query, engine) {
+  const q=encodeURIComponent(query);
+  return engine==='yandex' ? 'https://yandex.ru/search/?text='+q : 'https://www.google.com/search?q='+q;
+}
+function submitSearchOrNavigate(value) {
+  const s=String(value||'').trim(); if(!s) return;
+  const isWebUrl=/^https?:\/\//i.test(s) || /^[\w.-]+\.[a-z]{2,}([/:?#].*)?$/i.test(s);
+  if(isWebUrl) { navigate(s); return; }
+  if(state.engine==='both') {
+    const first=createTab(searchUrl(s,'google'));
+    const second=createTab(searchUrl(s,'yandex'));
+    activateTab(first.id);
+    toast('Открыты результаты Google и Яндекса в двух вкладках');
+  } else navigate(searchUrl(s,state.engine));
 }
 function activeTab(){return state.tabs.find(t=>t.id===state.active);}
 function createTab(url='') {
@@ -121,9 +136,11 @@ $('newTab').onclick=()=>createTab();
 $('back').onclick=()=>{const t=activeTab();if(t&&t.webview.canGoBack())t.webview.goBack();};
 $('forward').onclick=()=>{const t=activeTab();if(t&&t.webview.canGoForward())t.webview.goForward();};
 $('reload').onclick=()=>{const t=activeTab();if(t)t.webview.reload();};
-$('address').addEventListener('keydown',e=>{if(e.key==='Enter')navigate(e.target.value);});
+$('address').addEventListener('keydown',e=>{if(e.key==='Enter')submitSearchOrNavigate(e.target.value);});
 $('startSearch').addEventListener('keydown',e=>{if(e.key==='Enter')navigate(e.target.value);});
-$('searchGo').onclick=()=>navigate($('startSearch').value);
+$('searchGo').onclick=()=>submitSearchOrNavigate($('startSearch').value);
+$('searchEngine').value=state.engine;
+$('searchEngine').addEventListener('change',e=>{state.engine=e.target.value;localStorage.setItem('orion-engine',state.engine);toast('Поиск: '+(state.engine==='both'?'Google + Яндекс':state.engine==='yandex'?'Яндекс':'Google'));});
 $('bookmark').onclick=()=>{const t=activeTab();if(!t||!t.url||!/^https?:/.test(t.url))return;state.bookmarks.unshift({url:t.url,title:t.title});localStorage.setItem('orion-bookmarks',JSON.stringify(state.bookmarks));toast('Добавлено в закладки');tone(800);};
 $('extensionsShortcut').onclick=()=>showUtilityPage('extensions');
 $('menu').onclick=()=>showUtilityPage('settings');
