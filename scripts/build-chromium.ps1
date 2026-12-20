@@ -28,6 +28,8 @@ $ArgsFile = Join-Path $OutDir "args.gn"
 @"
 is_debug = $IsDebug
 is_component_build = false
+is_official_build = false
+target_cpu = "x64"
 symbol_level = 1
 "@ | Set-Content -Path $ArgsFile -Encoding ASCII
 
