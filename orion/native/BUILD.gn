@@ -1,0 +1,14 @@
+import("//tools/grit/grit_rule.gni")
+grit("resources") {
+  source = "resources.grd"
+  outputs = [
+    "grit/orion_resources.h",
+    "grit/orion_resources_map.cc",
+    "grit/orion_resources_map.h",
+    "grit/orion_resources.pak",
+  ]
+}
+source_set("orion") {
+  sources = [ "orion_ui.cc", "orion_ui.h" ]
+  deps = [ ":resources", "//content/public/browser" ]
+}
