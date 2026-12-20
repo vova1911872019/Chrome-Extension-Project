@@ -3,7 +3,8 @@ param(
     [string]$SourceDir = (Join-Path $env:USERPROFILE "OrionChromium\chromium\src"),
     [ValidateSet("Debug","Release")]
     [string]$Configuration = "Release",
-    [int]$Jobs = 2
+    [int]$Jobs = 2,
+    [switch]$NoPackage
 )
 
 $ErrorActionPreference = "Stop"
@@ -20,6 +21,11 @@ if (-not (Test-Path (Join-Path $DepotTools "autoninja.bat"))) {
 }
 
 $RepoRoot = Split-Path $PSScriptRoot -Parent
+$driveLetter = [IO.Path]::GetPathRoot($SourceDir).Substring(0,1)
+$sourceDrive = Get-PSDrive -Name $driveLetter
+if ($sourceDrive.Free -lt 100GB) {
+    throw "At least 100 GB of free space is required on drive $driveLetter before compiling Chromium. Available: $([math]::Round($sourceDrive.Free / 1GB, 1)) GB."
+}
 & (Join-Path $PSScriptRoot "verify-chromium-checkout.ps1") -SourceDir $SourceDir
 & (Join-Path $PSScriptRoot "apply-orion-chromium.ps1") -SourceDir $SourceDir -OrionRepo $RepoRoot
 $env:PATH = "$DepotTools;$env:PATH"
@@ -50,3 +56,6 @@ try {
 }
 
 Write-Host "Build completed: $OutDir"
+if (-not $NoPackage) {
+    & (Join-Path $PSScriptRoot "package-orion.ps1") -BuildDir $OutDir -OutputDir (Join-Path $RepoRoot "dist")
+}
