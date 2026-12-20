@@ -27,12 +27,16 @@ function Add-AfterOnce([string]$Path, [string]$Marker, [string]$Addition, [strin
   $text = Get-Content -LiteralPath $Path -Raw
   if ($text.Contains($Addition.Trim())) { return }
   if (-not $text.Contains($Marker)) { throw "Could not find integration marker $Label in $Path. No fuzzy edit attempted." }
+  $count = [regex]::Matches($text, [regex]::Escape($Marker)).Count
+  if ($count -ne 1) { throw "Expected one marker for $Label in $Path; found $count. No edit applied." }
   Write-Utf8NoBom $Path ($text.Replace($Marker, $Marker + $Addition))
 }
 function Replace-Once([string]$Path, [string]$Marker, [string]$Replacement, [string]$Label) {
   $text = Get-Content -LiteralPath $Path -Raw
   if ($text.Contains($Replacement)) { return }
   if (-not $text.Contains($Marker)) { throw "Could not find integration marker $Label in $Path. No fuzzy edit attempted." }
+  $count = [regex]::Matches($text, [regex]::Escape($Marker)).Count
+  if ($count -ne 1) { throw "Expected one marker for $Label in $Path; found $count. No edit applied." }
   Write-Utf8NoBom $Path ($text.Replace($Marker, $Replacement))
 }
 $configFile = Join-Path $SourceDir "chrome\browser\ui\webui\chrome_web_ui_configs.cc"
