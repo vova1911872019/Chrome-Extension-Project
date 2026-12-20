@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grit latest_public_release="0" current_release="1">
+  <outputs>
+    <output filename="grit/orion_resources.h" type="rc_header" />
+    <output filename="grit/orion_resources_map.cc" type="map_source" />
+    <output filename="grit/orion_resources_map.h" type="map_header" />
+    <output filename="grit/orion_resources.pak" type="data_package" />
+  </outputs>
+  <release seq="1">
+    <includes>
+      <include name="IDR_ORION_INDEX_HTML" file="resources/index.html" type="BINDATA" />
+      <include name="IDR_ORION_CSS" file="resources/orion.css" type="BINDATA" />
+      <include name="IDR_ORION_JS" file="resources/orion.js" type="BINDATA" />
+    </includes>
+  </release>
+</grit>
