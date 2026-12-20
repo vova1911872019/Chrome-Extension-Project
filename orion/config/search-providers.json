@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "default": "google",
+  "providers": {
+    "google": {
+      "name": "Google",
+      "search_url": "https://www.google.com/search?q={searchTerms}"
+    },
+    "yandex": {
+      "name": "Яндекс",
+      "search_url": "https://yandex.com/search/?text={searchTerms}"
+    }
+  },
+  "parallel_search": {
+    "enabled": true,
+    "providers": ["google", "yandex"],
+    "open_in_separate_tabs": true
+  }
+}
