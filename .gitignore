@@ -11,3 +11,6 @@
 *.log
 .vs/
 .vscode/
+
+# Generated test archives
+/dist/
