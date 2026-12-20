@@ -1,6 +1,6 @@
 // Copyright 2026 Orion Browser contributors.
 #include "chrome/browser/ui/webui/orion/orion_ui.h"
-#include "chrome/browser/ui/webui/orion/grit/orion_resources.h"
+#include "chrome/grit/orion_resources.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui.h"
 #include "content/public/browser/web_ui_data_source.h"
