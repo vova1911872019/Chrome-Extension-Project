@@ -24,7 +24,9 @@ Copy-Item (Join-Path $uiSource "orion.css") (Join-Path $resources "orion.css") -
 Copy-Item (Join-Path $uiSource "orion.js") (Join-Path $resources "orion.js") -Force
 function Write-Utf8NoBom([string]$Path, [string]$Text) { [IO.File]::WriteAllText($Path, $Text, [Text.UTF8Encoding]::new($false)) }
 function Add-AfterOnce([string]$Path, [string]$Marker, [string]$Addition, [string]$Label) {
-  $text = Get-Content -LiteralPath $Path -Raw
+  $text = (Get-Content -LiteralPath $Path -Raw).Replace("`r`n", "`n")
+  $Marker = $Marker.Replace("`r`n", "`n")
+  $Addition = $Addition.Replace("`r`n", "`n")
   if ($text.Contains($Addition.Trim())) { return }
   if (-not $text.Contains($Marker)) { throw "Could not find integration marker $Label in $Path. No fuzzy edit attempted." }
   $count = [regex]::Matches($text, [regex]::Escape($Marker)).Count
@@ -32,7 +34,9 @@ function Add-AfterOnce([string]$Path, [string]$Marker, [string]$Addition, [strin
   Write-Utf8NoBom $Path ($text.Replace($Marker, $Marker + $Addition))
 }
 function Replace-Once([string]$Path, [string]$Marker, [string]$Replacement, [string]$Label) {
-  $text = Get-Content -LiteralPath $Path -Raw
+  $text = (Get-Content -LiteralPath $Path -Raw).Replace("`r`n", "`n")
+  $Marker = $Marker.Replace("`r`n", "`n")
+  $Replacement = $Replacement.Replace("`r`n", "`n")
   if ($text.Contains($Replacement)) { return }
   if (-not $text.Contains($Marker)) { throw "Could not find integration marker $Label in $Path. No fuzzy edit attempted." }
   $count = [regex]::Matches($text, [regex]::Escape($Marker)).Count
