@@ -22,6 +22,8 @@ $DepotTools = Join-Path $Workspace "depot_tools"
 $ChromiumSrc = Join-Path $Workspace "chromium" "src"
 
 New-Item -ItemType Directory -Force -Path $Workspace | Out-Null
+$ChromiumRoot = Split-Path $ChromiumSrc -Parent
+New-Item -ItemType Directory -Force -Path $ChromiumRoot | Out-Null
 
 if (-not (Test-Path (Join-Path $DepotTools ".git"))) {
     Write-Host "Cloning depot_tools into $DepotTools"
@@ -50,7 +52,7 @@ if (-not $SkipFetch) {
         exit 0
     }
 
-    Push-Location $Workspace
+    Push-Location $ChromiumRoot
     try {
         fetch chromium --nohooks
         if ($LASTEXITCODE -ne 0) { throw "fetch chromium failed (exit $LASTEXITCODE)." }
