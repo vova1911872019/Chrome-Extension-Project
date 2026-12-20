@@ -48,4 +48,13 @@ Replace-Once $resourcesGn '  deps = [ ":dev_ui_resources" ]' '  deps = [ ":dev_u
 Write-Host "Orion WebUI sources copied and registered with Chromium."
 Write-Host "The Orion resource pack is included in dev_ui_resources.pak."
 Write-Host "After a successful build, open chrome://orion/."
+$ntpSource = Join-Path $SourceDir "chrome\browser\ui\webui\new_tab_page\new_tab_page_ui.cc"
+Add-AfterOnce $ntpSource '#include "chrome/grit/new_tab_page_resources.h"' "`r`n#include `"chrome/grit/orion_resources.h`"" "Orion NTP resource include"
+$ntpSetup = "  webui::SetupWebUIDataSource(source, kNewTabPageResources,`r`n                              IDR_NEW_TAB_PAGE_NEW_TAB_PAGE_HTML);"
+$ntpOverride = "`r`n  source->AddResourcePath(`"orion.css`", IDR_ORION_CSS);`r`n  source->AddResourcePath(`"orion.js`", IDR_ORION_JS);`r`n  source->SetDefaultResource(IDR_ORION_INDEX_HTML);"
+Add-AfterOnce $ntpSource $ntpSetup $ntpOverride "Orion new-tab resource override"
+$ntpGn = Join-Path $SourceDir "chrome\browser\ui\webui\new_tab_page\BUILD.gn"
+Add-AfterOnce $ntpGn '    "//chrome/browser/resources/new_tab_shared:resources",' "`r`n    `"//chrome/browser/ui/webui/orion:resources`"," "Orion NTP resource dependency"
+
+Write-Host "The browser new-tab page now points to Orion resources (chrome://newtab/)."
 Write-Warning "This integration exposes chrome://orion; replacing chrome://newtab is a separate tested change."
