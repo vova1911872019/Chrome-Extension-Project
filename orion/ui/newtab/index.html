@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Orion — Новая вкладка</title>
+  <link rel="stylesheet" href="orion.css">
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Orion — главная"><span class="brand-mark">O</span><span>ORION</span></a>
+    <div class="top-actions">
+      <button class="icon-button" id="customize" title="Настроить внешний вид" aria-label="Настроить внешний вид">⚙</button>
+    </div>
+  </header>
+  <main class="home">
+    <div class="greeting"><div class="eyebrow">ВАШЕ ПРОСТРАНСТВО В ИНТЕРНЕТЕ</div><h1>Откройте <span>новые горизонты</span></h1><p>Быстрый поиск. Ваши правила. Ваш браузер.</p></div>
+    <form class="search" id="search-form">
+      <span class="search-symbol" aria-hidden="true">⌕</span>
+      <input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="Введите адрес или поисковый запрос…" aria-label="Адрес или поисковый запрос">
+      <select id="engine" aria-label="Поисковая система"><option value="google">Google</option><option value="yandex">Яндекс</option><option value="both">Оба</option></select>
+      <button class="go" type="submit" aria-label="Найти">→</button>
+    </form>
+    <div class="quick-row">
+      <a class="quick-link" href="https://www.youtube.com/"><span class="quick-icon">▶</span><span>YouTube</span></a>
+      <a class="quick-link" href="https://mail.google.com/"><span class="quick-icon">✉</span><span>Почта</span></a>
+      <a class="quick-link" href="https://translate.google.com/"><span class="quick-icon">文</span><span>Переводчик</span></a>
+      <a class="quick-link" href="https://yandex.ru/"><span class="quick-icon">Я</span><span>Яндекс</span></a>
+    </div>
+  </main>
+  <footer class="footer"><span>ORION BROWSER</span><span class="footer-dot"></span><span>Ваш браузер — ваши правила</span></footer>
+  <aside class="settings" id="settings" aria-hidden="true">
+    <div class="settings-head"><div><div class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</div><h2>Внешний вид</h2></div><button class="icon-button" id="close-settings" aria-label="Закрыть">×</button></div>
+    <label class="setting-label" for="accent">Акцентный цвет</label>
+    <div class="swatches"><button data-accent="#9b83ff" style="--swatch:#9b83ff" aria-label="Фиолетовый"></button><button data-accent="#4c9dff" style="--swatch:#4c9dff" aria-label="Синий"></button><button data-accent="#48c9bd" style="--swatch:#48c9bd" aria-label="Бирюзовый"></button><button data-accent="#e18ac4" style="--swatch:#e18ac4" aria-label="Розовый"></button></div>
+    <label class="setting-label" for="wallpaper-file">Собственные обои</label>
+    <input id="wallpaper-file" type="file" accept="image/png,image/jpeg,image/webp">
+    <button class="secondary" id="clear-wallpaper">Убрать обои</button>
+    <p class="hint">Настройки оформления сохраняются в профиле браузера после подключения этой страницы к Chromium.</p>
+  </aside>
+  <script src="orion.js"></script>
+</body>
+</html>
