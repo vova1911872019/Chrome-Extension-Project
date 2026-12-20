@@ -22,21 +22,30 @@ Copy-Item (Join-Path $nativeSource "resources.grd") $target -Force
 Copy-Item (Join-Path $uiSource "index.html") (Join-Path $resources "index.html") -Force
 Copy-Item (Join-Path $uiSource "orion.css") (Join-Path $resources "orion.css") -Force
 Copy-Item (Join-Path $uiSource "orion.js") (Join-Path $resources "orion.js") -Force
+function Write-Utf8NoBom([string]$Path, [string]$Text) { [IO.File]::WriteAllText($Path, $Text, [Text.UTF8Encoding]::new($false)) }
 function Add-AfterOnce([string]$Path, [string]$Marker, [string]$Addition, [string]$Label) {
   $text = Get-Content -LiteralPath $Path -Raw
   if ($text.Contains($Addition.Trim())) { return }
   if (-not $text.Contains($Marker)) { throw "Could not find integration marker $Label in $Path. No fuzzy edit attempted." }
-  $text = $text.Replace($Marker, $Marker + $Addition)
-  Set-Content -LiteralPath $Path -Value $text -Encoding UTF8
+  Write-Utf8NoBom $Path ($text.Replace($Marker, $Marker + $Addition))
+}
+function Replace-Once([string]$Path, [string]$Marker, [string]$Replacement, [string]$Label) {
+  $text = Get-Content -LiteralPath $Path -Raw
+  if ($text.Contains($Replacement)) { return }
+  if (-not $text.Contains($Marker)) { throw "Could not find integration marker $Label in $Path. No fuzzy edit attempted." }
+  Write-Utf8NoBom $Path ($text.Replace($Marker, $Replacement))
 }
 $configFile = Join-Path $SourceDir "chrome\browser\ui\webui\chrome_web_ui_configs.cc"
 $include = "`r`n#include `"chrome/browser/ui/webui/orion/orion_ui.h`""
 Add-AfterOnce $configFile '#include "chrome/browser/ui/webui/about/about_ui.h"' $include "Orion include"
 $registration = "`r`n  map.AddWebUIConfig(std::make_unique<orion::OrionUIConfig>());"
 Add-AfterOnce $configFile "  auto& map = content::WebUIConfigMap::GetInstance();" $registration "Orion WebUI registration"
-$gnFile = Join-Path $SourceDir "chrome\browser\ui\webui\BUILD.gn"
-$dependency = "`r`n    `"//chrome/browser/ui/webui/orion:orion`","
-Add-AfterOnce $gnFile '    ":webui",' $dependency "Orion GN dependency"
-Write-Host "Orion WebUI sources copied and registration edits applied."
-Write-Host "Open chrome://orion in the resulting Chromium build after compiling."
-Write-Warning "This first native slice registers chrome://orion; replacing chrome://newtab is a separate integration step."
+$webuiGn = Join-Path $SourceDir "chrome\browser\ui\webui\BUILD.gn"
+Add-AfterOnce $webuiGn '    ":webui",' "`r`n    `"//chrome/browser/ui/webui/orion:orion`"," "Orion GN dependency"
+$resourcesGn = Join-Path $SourceDir "chrome\browser\resources\BUILD.gn"
+Add-AfterOnce $resourcesGn '    "$root_gen_dir/chrome/omnibox_internals_resources.pak",' "`r`n    `"$root_gen_dir/chrome/orion_resources.pak`"," "Orion resource pack"
+Replace-Once $resourcesGn '  deps = [ ":dev_ui_resources" ]' '  deps = [ ":dev_ui_resources", "//chrome/browser/ui/webui/orion:resources" ]' "Orion resource generation dependency"
+Write-Host "Orion WebUI sources copied and registered with Chromium."
+Write-Host "The Orion resource pack is included in dev_ui_resources.pak."
+Write-Host "After a successful build, open chrome://orion/."
+Write-Warning "This integration exposes chrome://orion; replacing chrome://newtab is a separate tested change."
