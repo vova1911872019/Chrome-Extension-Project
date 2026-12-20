@@ -18,7 +18,7 @@
   <button class="nav-btn" id="back" title="Назад">‹</button>
   <button class="nav-btn" id="forward" title="Вперёд">›</button>
   <button class="nav-btn" id="reload" title="Обновить">↻</button>
-  <div class="address-wrap"><span>⌕</span><input id="address" spellcheck="false" placeholder="Введите адрес или поисковый запрос"><button id="bookmark" title="Добавить закладку">☆</button></div>
+  <div class="address-wrap"><span>⌕</span><select id="searchEngine" title="Поисковая система"><option value="google">Google</option><option value="yandex">Яндекс</option><option value="both">Оба поиска</option></select><input id="address" spellcheck="false" placeholder="Введите адрес или поисковый запрос"><button id="bookmark" title="Добавить закладку">☆</button></div>
   <button class="nav-btn" id="extensionsShortcut" title="Расширения">🧩</button>
   <button class="nav-btn" id="menu" title="Настройки">☰</button>
 </div>
@@ -41,9 +41,10 @@
           <div class="start-logo">✦</div><div class="overline">ВАШ БРАУЗЕР. ВАШИ ПРАВИЛА.</div>
           <h1>Добро пожаловать в <span>Orion</span></h1>
           <p>Быстрый доступ к вашим любимым сайтам.</p>
-          <div class="search-box"><input id="startSearch" placeholder="Поиск в Google или адрес сайта"><button id="searchGo">Искать</button></div>
+          <div class="search-box"><input id="startSearch" placeholder="Введите запрос или адрес сайта"><button id="searchGo">Искать</button></div>
           <div class="shortcuts">
             <button data-url="https://www.google.com"><b>G</b><span>Google</span></button>
+            <button data-url="https://yandex.ru"><b>Я</b><span>Яндекс</span></button>
             <button data-url="https://www.youtube.com"><b>▶</b><span>YouTube</span></button>
             <button data-url="https://chromewebstore.google.com"><b>▧</b><span>Магазин расширений</span></button>
           </div>
