@@ -1,0 +1,13 @@
+# Chromium source and build trees
+/third_party/chromium/
+/chromium/
+/out/
+/OrionChromium/
+
+# Build and IDE output
+*.obj
+*.pdb
+*.ilk
+*.log
+.vs/
+.vscode/
