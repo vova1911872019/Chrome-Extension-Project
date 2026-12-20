@@ -4,7 +4,7 @@
     <output filename="grit/orion_resources.h" type="rc_header" />
     <output filename="grit/orion_resources_map.cc" type="map_source" />
     <output filename="grit/orion_resources_map.h" type="map_header" />
-    <output filename="grit/orion_resources.pak" type="data_package" />
+    <output filename="orion_resources.pak" type="data_package" />
   </outputs>
   <release seq="1">
     <includes>
