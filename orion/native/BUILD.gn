@@ -1,11 +1,12 @@
 import("//tools/grit/grit_rule.gni")
 grit("resources") {
   source = "resources.grd"
+  output_dir = "$root_gen_dir/chrome"
   outputs = [
     "grit/orion_resources.h",
     "grit/orion_resources_map.cc",
     "grit/orion_resources_map.h",
-    "grit/orion_resources.pak",
+    "orion_resources.pak",
   ]
 }
 source_set("orion") {
