@@ -19,6 +19,11 @@ if (-not (Test-Path (Join-Path $DepotTools "autoninja.bat"))) {
     throw "depot_tools not found at '$DepotTools'. Run scripts/bootstrap-chromium.ps1 first."
 }
 
+$RepoRoot = Split-Path $PSScriptRoot -Parent
+& (Join-Path $PSScriptRoot "verify-chromium-checkout.ps1") -SourceDir $SourceDir
+if ($LASTEXITCODE -ne 0) { throw "Chromium revision verification failed." }
+& (Join-Path $PSScriptRoot "apply-orion-chromium.ps1") -SourceDir $SourceDir -OrionRepo $RepoRoot
+if ($LASTEXITCODE -ne 0) { throw "Orion Chromium integration failed." }
 $env:PATH = "$DepotTools;$env:PATH"
 $OutDir = Join-Path $SourceDir "out\Orion$Configuration"
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
