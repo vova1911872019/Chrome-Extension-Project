@@ -41,7 +41,7 @@ Add-AfterOnce $configFile '#include "chrome/browser/ui/webui/about/about_ui.h"' 
 $registration = "`n  map.AddWebUIConfig(std::make_unique<orion::OrionUIConfig>());"
 Add-AfterOnce $configFile "  auto& map = content::WebUIConfigMap::GetInstance();" $registration "Orion WebUI registration"
 $webuiGn = Join-Path $SourceDir "chrome\browser\ui\webui\BUILD.gn"
-Add-AfterOnce $webuiGn '    ":webui",' "`n    `"//chrome/browser/ui/webui/orion:orion`"," "Orion GN dependency"
+Add-AfterOnce $webuiGn '    "//chrome/browser/ui/webui/version",' "`n    `"//chrome/browser/ui/webui/orion:orion`"," "Orion GN dependency"
 $resourcesGn = Join-Path $SourceDir "chrome\browser\resources\BUILD.gn"
 Add-AfterOnce $resourcesGn '    "$root_gen_dir/chrome/omnibox_internals_resources.pak",' "`n    `"`$root_gen_dir/chrome/orion_resources.pak`"," "Orion resource pack"
 Replace-Once $resourcesGn '  deps = [ ":dev_ui_resources" ]' '  deps = [ ":dev_ui_resources", "//chrome/browser/ui/webui/orion:resources" ]' "Orion resource generation dependency"
