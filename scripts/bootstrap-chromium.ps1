@@ -1,7 +1,8 @@
 [CmdletBinding()]
 param(
     [string]$Workspace = (Join-Path $env:USERPROFILE "OrionChromium"),
-    [switch]$SkipFetch
+    [switch]$SkipFetch,
+    [string]$Revision = "f26d35916422bec2c3e3f8447eb6ecd068c43095"
 )
 
 $ErrorActionPreference = "Stop"
@@ -14,6 +15,7 @@ function Require-Command([string]$Name) {
 }
 
 Require-Command "git"
+if ([string]::IsNullOrWhiteSpace($Revision)) { throw "A pinned Chromium revision is required." }
 
 $Workspace = [IO.Path]::GetFullPath($Workspace)
 $DepotTools = Join-Path $Workspace "depot_tools"
@@ -39,9 +41,10 @@ if (-not $SkipFetch) {
         throw "Chromium source already exists at '$ChromiumSrc'. Use gclient sync there; this script will not overwrite it."
     }
 
+    Write-Warning "Pinned Chromium revision: $Revision"
     Write-Warning "Chromium checkout is very large and can require tens of GB for source and substantially more for build output. Check free disk space before continuing."
     Write-Warning "A full Windows build also requires Visual Studio C++ build tools and the Windows 10/11 SDK."
-    $answer = Read-Host "Type CHECKOUT to begin the Chromium source checkout"
+    $answer = Read-Host "Type CHECKOUT to download Chromium sources"
     if ($answer -cne "CHECKOUT") {
         Write-Host "Cancelled. depot_tools is ready; no Chromium source was downloaded."
         exit 0
@@ -49,8 +52,20 @@ if (-not $SkipFetch) {
 
     Push-Location $Workspace
     try {
-        fetch chromium
+        fetch chromium --nohooks
         if ($LASTEXITCODE -ne 0) { throw "fetch chromium failed (exit $LASTEXITCODE)." }
+
+        Push-Location $ChromiumSrc
+        try {
+            gclient sync --revision "src@$Revision"
+            if ($LASTEXITCODE -ne 0) { throw "gclient sync to pinned revision failed (exit $LASTEXITCODE)." }
+            $actual = (git rev-parse HEAD).Trim()
+            if ($LASTEXITCODE -ne 0 -or $actual -ne $Revision) {
+                throw "Pinned revision verification failed. Expected $Revision; got $actual."
+            }
+        } finally {
+            Pop-Location
+        }
     } finally {
         Pop-Location
     }
@@ -58,4 +73,8 @@ if (-not $SkipFetch) {
 
 Write-Host "Bootstrap step finished."
 Write-Host "depot_tools: $DepotTools"
-if (Test-Path $ChromiumSrc) { Write-Host "Chromium source: $ChromiumSrc" }
+if (Test-Path $ChromiumSrc) {
+    Write-Host "Chromium source: $ChromiumSrc"
+    $actual = (git -C $ChromiumSrc rev-parse HEAD).Trim()
+    Write-Host "Chromium revision: $actual"
+}
