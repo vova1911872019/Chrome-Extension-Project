@@ -1,0 +1,47 @@
+[CmdletBinding()]
+param(
+    [string]$SourceDir = (Join-Path $env:USERPROFILE "OrionChromium\chromium\src"),
+    [ValidateSet("Debug","Release")]
+    [string]$Configuration = "Release",
+    [int]$Jobs = 0
+)
+
+$ErrorActionPreference = "Stop"
+Set-StrictMode -Version Latest
+
+$SourceDir = [IO.Path]::GetFullPath($SourceDir)
+$DepotTools = Join-Path (Split-Path (Split-Path $SourceDir -Parent) -Parent) "depot_tools"
+
+if (-not (Test-Path (Join-Path $SourceDir "chrome\BUILD.gn"))) {
+    throw "Chromium source tree not found at '$SourceDir'. Run scripts/bootstrap-chromium.ps1 first."
+}
+if (-not (Test-Path (Join-Path $DepotTools "autoninja.bat"))) {
+    throw "depot_tools not found at '$DepotTools'. Run scripts/bootstrap-chromium.ps1 first."
+}
+
+$env:PATH = "$DepotTools;$env:PATH"
+$OutDir = Join-Path $SourceDir "out\Orion$Configuration"
+New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+
+$IsDebug = if ($Configuration -eq "Debug") { "true" } else { "false" }
+$ArgsFile = Join-Path $OutDir "args.gn"
+@"
+is_debug = $IsDebug
+is_component_build = false
+symbol_level = 1
+"@ | Set-Content -Path $ArgsFile -Encoding ASCII
+
+Push-Location $SourceDir
+try {
+    gn gen $OutDir
+    if ($LASTEXITCODE -ne 0) { throw "GN generation failed (exit $LASTEXITCODE)." }
+
+    $BuildArgs = @("chrome")
+    if ($Jobs -gt 0) { $BuildArgs += "-j$Jobs" }
+    autoninja -C $OutDir @BuildArgs
+    if ($LASTEXITCODE -ne 0) { throw "Chromium build failed (exit $LASTEXITCODE)." }
+} finally {
+    Pop-Location
+}
+
+Write-Host "Build completed: $OutDir"
