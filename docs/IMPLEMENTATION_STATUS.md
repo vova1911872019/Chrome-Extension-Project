@@ -2,27 +2,25 @@
 
 Updated: 2026-12-20
 
-## Implemented in this repository
+## Implemented in the repository
 
-- Native Chromium direction and architecture are documented.
-- Windows bootstrap and build entry-point scripts are present.
-- First Orion new-tab frontend slice has been added:
-  - Russian-language home page.
-  - Google, Yandex and parallel search selection.
-  - Quick links.
-  - Graphite theme with violet/blue accents.
-  - Accent selection and custom wallpaper selection.
-- Search provider defaults are described in `orion/config/search-providers.json`.
-- Chromium WebUI integration requirements are documented in `docs/CHROMIUM_INTEGRATION.md`.
+- Native Chromium architecture and a pinned upstream source revision are documented.
+- Windows bootstrap checks out Chromium 159.0.8154.108 at exact commit `f26d35916422bec2c3e3f8447eb6ecd068c43095`.
+- Build scripts verify the source revision and apply Orion integration before invoking GN/Ninja.
+- The Orion new-tab frontend includes Russian UI, Google/Yandex/both search selection, quick links, accent selection and custom wallpaper selection.
+- Native WebUI controller and GRIT resource definitions have been added.
+- A version-checked integration script registers `chrome://orion`, adds its resource pack to Chromium's developer UI resources, and changes the existing new-tab data source to serve the Orion page.
 
-## Not yet implemented or verified
+## Not yet verified or implemented
 
-- The frontend has not yet been registered as a Chromium WebUI or wired to the browser's native tab/navigation APIs.
-- Search currently uses ordinary page navigation and browser popup behaviour; native two-tab creation is still required.
-- Appearance preferences currently use browser-page localStorage as a frontend prototype. Final persistence must use Chromium profile preferences.
-- Extension service integration, Chrome Web Store installation, CRX validation/import, bookmarks/history/downloads/session restore and native browser chrome are not yet implemented.
-- No Chromium source checkout has been downloaded, no Windows build has been run, and no Orion executable exists yet.
+- The Chromium source has not been checked out in this environment; no Windows compilation has been run.
+- The native WebUI integration and resource repacking have not yet passed GN generation or a C++ build.
+- The UI is still a first slice: the Chromium omnibox and tab strip remain stock Chromium UI.
+- The frontend's wallpaper/accent preferences currently use localStorage. Profile-backed PrefService storage and a native file picker are still required.
+- Parallel search currently relies on two user-initiated window.open calls; browser-process tab creation through a WebUI message handler remains a follow-up.
+- Chrome Web Store install flow, extension management UI, CRX validation/import, bookmarks/history/downloads/session restore and custom browser frame are not yet completed.
+- No Orion executable or installer exists yet.
 
 ## Next engineering gate
 
-Pin an immutable Chromium source revision, then create and apply a version-specific patch series for the Orion WebUI registration, profile-backed preference bridge and new-tab routing. Do not claim native integration until a Windows build compiles and launches the page.
+Run the pinned Windows checkout and build. Resolve any GN/GRIT/C++ integration issues against this exact source revision, then smoke-test the default new-tab route. Only after this gate passes should extension service integration begin.
