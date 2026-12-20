@@ -43,7 +43,7 @@ Add-AfterOnce $configFile "  auto& map = content::WebUIConfigMap::GetInstance();
 $webuiGn = Join-Path $SourceDir "chrome\browser\ui\webui\BUILD.gn"
 Add-AfterOnce $webuiGn '    ":webui",' "`r`n    `"//chrome/browser/ui/webui/orion:orion`"," "Orion GN dependency"
 $resourcesGn = Join-Path $SourceDir "chrome\browser\resources\BUILD.gn"
-Add-AfterOnce $resourcesGn '    "$root_gen_dir/chrome/omnibox_internals_resources.pak",' "`r`n    `"$root_gen_dir/chrome/orion_resources.pak`"," "Orion resource pack"
+Add-AfterOnce $resourcesGn '    "$root_gen_dir/chrome/omnibox_internals_resources.pak",' "`r`n    `"`$root_gen_dir/chrome/orion_resources.pak`"," "Orion resource pack"
 Replace-Once $resourcesGn '  deps = [ ":dev_ui_resources" ]' '  deps = [ ":dev_ui_resources", "//chrome/browser/ui/webui/orion:resources" ]' "Orion resource generation dependency"
 Write-Host "Orion WebUI sources copied and registered with Chromium."
 Write-Host "The Orion resource pack is included in dev_ui_resources.pak."
