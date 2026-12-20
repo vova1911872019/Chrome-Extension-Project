@@ -3,7 +3,7 @@ param(
     [string]$SourceDir = (Join-Path $env:USERPROFILE "OrionChromium\chromium\src"),
     [ValidateSet("Debug","Release")]
     [string]$Configuration = "Release",
-    [int]$Jobs = 0
+    [int]$Jobs = 2
 )
 
 $ErrorActionPreference = "Stop"
